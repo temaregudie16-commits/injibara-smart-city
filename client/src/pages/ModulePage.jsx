@@ -47,7 +47,7 @@ const modules = {
       "Improve urban mobility through coordinated traffic monitoring, incident response, and road infrastructure management.",
     overview:
       "A coordinated digital workspace for organizing traffic information, reviewing road conditions, and supporting better mobility planning across Injibara.",
-    image: "/images/traffic.jpg",
+    image: "/images/traffic.webp",
     icon: CarFront,
     permission: "traffic:read",
     features: [
@@ -81,7 +81,7 @@ const modules = {
       "Support cleaner neighborhoods through organized waste collection, smart bin monitoring, and sanitation operations.",
     overview:
       "A municipal service workspace for coordinating collection activities, organizing waste infrastructure information, and supporting cleaner neighborhoods.",
-    image: "/images/waste-management.jpg",
+    image: "/images/waste-management.webp",
     icon: RadioTower,
     permission: "waste:read",
     features: [
@@ -115,7 +115,7 @@ const modules = {
       "Improve public lighting services through infrastructure records, fault reporting, and coordinated maintenance.",
     overview:
       "A central place to organize public lighting assets, document faults, and coordinate maintenance activities across the city.",
-    image: "/images/street-light.jpg",
+    image: "/images/street-light.webp",
     icon: Lightbulb,
     permission: "streetlights:read",
     features: [
@@ -149,7 +149,7 @@ const modules = {
       "Strengthen water service coordination through infrastructure monitoring, supply records, and quality observations.",
     overview:
       "A digital foundation for organizing water infrastructure information, supply records, and observations that support municipal water services.",
-    image: "/images/water-management.jpg",
+    image: "/images/water-management.webp",
     icon: Droplets,
     permission: "water:read",
     features: [
@@ -183,7 +183,7 @@ const modules = {
       "Coordinate municipal electricity monitoring, energy information, and outage reporting for better service delivery.",
     overview:
       "A service workspace for organizing energy infrastructure information, reviewing outage records, and supporting electricity service coordination.",
-    image: "/images/electricity.jpg",
+    image: "/images/electricity.webp",
     icon: Zap,
     permission: "electricity:read",
     features: [
@@ -217,7 +217,7 @@ const modules = {
       "Support a healthier urban environment through environmental observations, air quality monitoring, and reporting.",
     overview:
       "A municipal information space for organizing environmental observations and supporting informed decisions about urban sustainability.",
-    image: "/images/environment.jpg",
+    image: "/images/environment.webp",
     icon: Leaf,
     permission: "environment:read",
     features: [
@@ -251,7 +251,7 @@ const modules = {
       "Connect residents with municipal services through organized service requests, complaint tracking, and resolution.",
     overview:
       "A digital communication channel that helps residents submit service concerns and helps municipal teams organize and follow up on requests.",
-    image: "/images/injibara-profile.jpg",
+    image: "/images/injibara-profile.webp",
     icon: ShieldAlert,
     permission: "complaints:read",
     features: [
@@ -285,7 +285,7 @@ const modules = {
       "Support informed municipal decisions with operational reports, service summaries, and organized data exports.",
     overview:
       "A reporting foundation for bringing municipal information together and helping authorized teams review service activities.",
-    image: "/images/injibara-profile.jpg",
+    image: "/images/injibara-profile.webp",
     icon: FileBarChart,
     permission: "reports:read",
     features: [
@@ -319,7 +319,7 @@ const modules = {
       "Organize connected city devices through device registration, status information, and communication monitoring.",
     overview:
       "A foundation for managing connected city devices and preparing municipal infrastructure for sensor-based information collection.",
-    image: "/images/environment.jpg",
+    image: "/images/environment.webp",
     icon: Smartphone,
     permission: "devices:read",
     features: [
@@ -353,7 +353,7 @@ const modules = {
       "Coordinate important system notifications, municipal announcements, and service communication.",
     overview:
       "A communication workspace for organizing important system messages and keeping authorized users informed about service activities.",
-    image: "/images/injibara-profile.jpg",
+    image: "/images/injibara-profile.webp",
     icon: Bell,
     permission: "notifications:read",
     features: [
@@ -386,7 +386,7 @@ const modules = {
       "Manage available application preferences and personalize the system experience.",
     overview:
       "A dedicated area for organizing application preferences and supporting a consistent system experience for authorized users.",
-    image: "/images/injibara-profile.jpg",
+    image: "/images/injibara-profile.webp",
     icon: Settings,
     permission: "settings:read",
     features: [

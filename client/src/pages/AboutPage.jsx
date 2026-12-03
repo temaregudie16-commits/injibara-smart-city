@@ -29,7 +29,7 @@ import {
 import YouTubeVideo from "../components/YouTubeVideo.jsx";
 import "../styles/about-page.css";
 
-const aboutTown = "/images/injibara.jpg";
+const aboutTown = "/images/injibara.webp";
 
 // ALL EIGHT CITY AND COMMUNITY IMAGES
 const localHighlights = [
@@ -38,7 +38,7 @@ const localHighlights = [
     title: "Discover Injibara",
     description:
       "Explore Injibara, its community, urban environment, and development opportunities.",
-    image: "/images/injibara.jpg",
+    image: "/images/injibara.webp",
     icon: Landmark,
   },
   {
@@ -46,7 +46,7 @@ const localHighlights = [
     title: "Healthcare Services",
     description:
       "Support accessible healthcare services and better coordination of health facilities.",
-    image: "/images/hospital.jpg",
+    image: "/images/hospital.webp",
     icon: Hospital,
   },
   {
@@ -54,7 +54,7 @@ const localHighlights = [
     title: "Hospitality & Accommodation",
     description:
       "Discover hospitality facilities that contribute to visitor services and local development.",
-    image: "/images/hotel-profile.jpg",
+    image: "/images/hotel-profile.webp",
     icon: HeartHandshake,
   },
   {
@@ -62,7 +62,7 @@ const localHighlights = [
     title: "Hotels & Tourism",
     description:
       "Highlight accommodation, tourism opportunities, and the services available to visitors.",
-    image: "/images/hotel.jpg",
+    image: "/images/hotel.webp",
     icon: Hotel,
   },
   {
@@ -70,7 +70,7 @@ const localHighlights = [
     title: "Historical Heritage",
     description:
       "Explore the history, heritage, and important historical places that contribute to Injibara's identity.",
-    image: "/images/injibara-ancient.jpg",
+    image: "/images/injibara-ancient.webp",
     icon: Landmark,
   },
   {
@@ -78,7 +78,7 @@ const localHighlights = [
     title: "Culture and Landmarks",
     description:
       "Discover cultural landmarks and places that represent the community's traditions and heritage.",
-    image: "/images/injibara-church.jpg",
+    image: "/images/injibara-church.webp",
     icon: Building2,
   },
   {
@@ -86,7 +86,7 @@ const localHighlights = [
     title: "City Profile",
     description:
       "Learn about Injibara's urban environment, community, and local development.",
-    image: "/images/injibara-profile.jpg",
+    image: "/images/injibara-profile.webp",
     icon: MapPin,
   },
   {
@@ -94,7 +94,7 @@ const localHighlights = [
     title: "Education and Innovation",
     description:
       "Discover the educational environment and academic contribution of Injibara University.",
-    image: "/images/inu-internal.jpg",
+    image: "/images/inu-internal.webp",
     icon: GraduationCap,
   },
 ];
@@ -356,7 +356,7 @@ export default function AboutPage() {
           <div className="about-intro-grid">
             <div className="about-intro-image">
               <img
-                src="/images/injibara.jpg"
+                src="/images/injibara.webp"
                 alt="Injibara town"
                 loading="lazy"
               />

@@ -33,14 +33,14 @@ import YouTubeVideo from "../components/YouTubeVideo.jsx";
 // HERO AND CITY SERVICE IMAGES
 // ==========================================
 
-const heroTown = "/images/injibara-profile.jpg";
+const heroTown = "/images/injibara-profile.webp";
 
-const traffic = "/images/traffic.jpg";
-const waste = "/images/waste-management.jpg";
-const streetlights = "/images/street-light.jpg";
-const water = "/images/water-management.jpg";
-const electricity = "/images/electricity.jpg";
-const environment = "/images/environment.jpg";
+const traffic = "/images/traffic.webp";
+const waste = "/images/waste-management.webp";
+const streetlights = "/images/street-light.webp";
+const water = "/images/water-management.webp";
+const electricity = "/images/electricity.webp";
+const environment = "/images/environment.webp";
 
 // ==========================================
 // CITY SERVICE AREAS

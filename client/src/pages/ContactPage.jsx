@@ -174,7 +174,7 @@ export default function ContactPage() {
       <section className="contact-hero">
         <div className="contact-hero-background">
           <img
-            src="/images/injibara-contact.jpg"
+            src="/images/injibara-contact.webp"
             alt="Injibara town in the Amhara Region of Ethiopia"
             className="contact-hero-image"
           />

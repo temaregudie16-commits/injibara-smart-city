@@ -22,7 +22,7 @@ import { getApiMessage } from "../api/client.js";
 
 import "../styles/login-page.css";
 
-const LOGIN_IMAGE = "/images/login-profile.jpg";
+const LOGIN_IMAGE = "/images/login-profile.webp";
 
 export default function LoginPage() {
   const navigate = useNavigate();
