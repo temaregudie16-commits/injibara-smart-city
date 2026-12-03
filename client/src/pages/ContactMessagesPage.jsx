@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 
 import { api, getApiMessage } from "../api/client.js";
-import "./contact-messages-page.css";
+import "../styles/contact-messages-page.css";
 
 const PAGE_SIZE = 10;
 

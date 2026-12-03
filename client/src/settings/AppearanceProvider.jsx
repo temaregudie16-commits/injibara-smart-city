@@ -1,76 +1,38 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { AppearanceContext } from "./AppearanceContext.js";
 import { accentOptions, sidebarOptions } from "./appearance-options.js";
 
-const DEFAULTS = {
-  accent: "ocean",
-  density: "comfortable",
-  colorMode: "light",
-  sidebarColor: "white",
+const DEFAULT_APPEARANCE = {
+  accent: accentOptions[0].id,
+  sidebar: sidebarOptions[0].id,
 };
 
-function getInitialSettings() {
-  try {
-    const stored = JSON.parse(localStorage.getItem("injibara_appearance") || "null");
-    if (!stored) return DEFAULTS;
-
-    return {
-      accent: accentOptions.some((option) => option.id === stored.accent)
-        ? stored.accent
-        : DEFAULTS.accent,
-      density: stored.density === "compact" ? "compact" : "comfortable",
-      colorMode: stored.colorMode === "dark" ? "dark" : "light",
-      sidebarColor: sidebarOptions.some((option) => option.id === stored.sidebarColor)
-        ? stored.sidebarColor
-        : DEFAULTS.sidebarColor,
-    };
-  } catch {
-    return DEFAULTS;
-  }
-}
-
 export function AppearanceProvider({ children }) {
-  const [settings, setSettings] = useState(getInitialSettings);
+  const [appearance, setAppearance] = useState(() => {
+    try {
+      const saved = localStorage.getItem("injibara-appearance");
+
+      return saved
+        ? { ...DEFAULT_APPEARANCE, ...JSON.parse(saved) }
+        : DEFAULT_APPEARANCE;
+    } catch {
+      return DEFAULT_APPEARANCE;
+    }
+  });
 
   useEffect(() => {
-    const accent = accentOptions.find((option) => option.id === settings.accent) || accentOptions[0];
-    const root = document.documentElement;
-
-    root.style.setProperty("--blue", accent.value);
-    root.style.setProperty("--blue-dark", accent.dark);
-    root.dataset.theme = settings.colorMode;
-    root.dataset.density = settings.density;
-    root.dataset.sidebarColor = settings.sidebarColor;
-  }, [settings]);
-
-  const value = useMemo(() => ({
-    settings,
-
-    saveSettings(next) {
-      const safe = {
-        accent: accentOptions.some((option) => option.id === next.accent)
-          ? next.accent
-          : DEFAULTS.accent,
-        density: next.density === "compact" ? "compact" : "comfortable",
-        colorMode: next.colorMode === "dark" ? "dark" : "light",
-        sidebarColor: sidebarOptions.some((option) => option.id === next.sidebarColor)
-          ? next.sidebarColor
-          : DEFAULTS.sidebarColor,
-      };
-
-      localStorage.setItem("injibara_appearance", JSON.stringify(safe));
-      setSettings(safe);
-      return safe;
-    },
-
-    resetSettings() {
-      localStorage.removeItem("injibara_appearance");
-      setSettings(DEFAULTS);
-    },
-  }), [settings]);
+    try {
+      localStorage.setItem(
+        "injibara-appearance",
+        JSON.stringify(appearance)
+      );
+    } catch (error) {
+      console.error("Could not save appearance settings:", error);
+    }
+  }, [appearance]);
 
   return (
-    <AppearanceContext.Provider value={value}>
+    <AppearanceContext.Provider value={{ appearance, setAppearance }}>
       {children}
     </AppearanceContext.Provider>
   );

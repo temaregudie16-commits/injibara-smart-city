@@ -10598,13 +10598,27 @@
   animation: homeProHeroReveal 0.85s cubic-bezier(0.2, 0.75, 0.25, 1) both;
 }
 
-.home-pro-centered-content.hero-started .hero-step-1 { animation-delay: 0.10s; }
-.home-pro-centered-content.hero-started .hero-step-2 { animation-delay: 0.25s; }
-.home-pro-centered-content.hero-started .hero-step-3 { animation-delay: 0.40s; }
-.home-pro-centered-content.hero-started .hero-step-4 { animation-delay: 0.60s; }
-.home-pro-centered-content.hero-started .hero-step-5 { animation-delay: 0.80s; }
-.home-pro-centered-content.hero-started .hero-step-6 { animation-delay: 1.00s; }
-.home-pro-centered-content.hero-started .hero-step-7 { animation-delay: 1.20s; }
+.home-pro-centered-content.hero-started .hero-step-1 {
+  animation-delay: 0.1s;
+}
+.home-pro-centered-content.hero-started .hero-step-2 {
+  animation-delay: 0.25s;
+}
+.home-pro-centered-content.hero-started .hero-step-3 {
+  animation-delay: 0.4s;
+}
+.home-pro-centered-content.hero-started .hero-step-4 {
+  animation-delay: 0.6s;
+}
+.home-pro-centered-content.hero-started .hero-step-5 {
+  animation-delay: 0.8s;
+}
+.home-pro-centered-content.hero-started .hero-step-6 {
+  animation-delay: 1s;
+}
+.home-pro-centered-content.hero-started .hero-step-7 {
+  animation-delay: 1.2s;
+}
 
 @keyframes homeProHeroReveal {
   from {
@@ -10631,7 +10645,8 @@
 }
 
 @keyframes homeProTextFloat {
-  0%, 100% {
+  0%,
+  100% {
     transform: translateY(0);
   }
 
@@ -10818,7 +10833,6 @@
   }
 }
 
-
 /* Injibara City Administration logo in public navbar */
 .public-header .public-brand-mark {
   width: 46px;
@@ -10840,4 +10854,29 @@
   height: 100%;
   object-fit: contain;
   border-radius: 50%;
+}
+/* ==========================================
+   PUBLIC HOME PAGE - SAFE SCROLLING FIX
+   ========================================== */
+
+.public-main:has(.public-home.homepage-pro) {
+  overflow: visible;
+}
+
+.public-home.homepage-pro {
+  width: 100%;
+  min-height: 100%;
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+.public-home.homepage-pro .home-pro-hero-centered {
+  height: auto;
+  min-height: 850px;
+}
+
+@media (max-width: 768px) {
+  .public-home.homepage-pro .home-pro-hero-centered {
+    min-height: 800px;
+  }
 }

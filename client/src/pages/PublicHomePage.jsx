@@ -244,6 +244,8 @@ export default function PublicHomePage() {
     "Click below to share your current location.",
   );
 
+  const [gpsLoading, setGpsLoading] = useState(false);
+
   // ========================================
   // GET CURRENT GPS LOCATION
   // ========================================
@@ -254,6 +256,8 @@ export default function PublicHomePage() {
       return;
     }
 
+    setGpsLoading(true);
+    setGpsLocation(null);
     setGpsMessage("Finding your location...");
 
     navigator.geolocation.getCurrentPosition(
@@ -264,6 +268,7 @@ export default function PublicHomePage() {
         });
 
         setGpsMessage("Your current location was found successfully.");
+        setGpsLoading(false);
       },
       (error) => {
         if (error.code === 1) {
@@ -272,9 +277,13 @@ export default function PublicHomePage() {
           );
         } else if (error.code === 2) {
           setGpsMessage("Your location is currently unavailable.");
-        } else {
+        } else if (error.code === 3) {
           setGpsMessage("Location request timed out. Please try again.");
+        } else {
+          setGpsMessage("Unable to get your location. Please try again.");
         }
+
+        setGpsLoading(false);
       },
       {
         enableHighAccuracy: true,
@@ -298,6 +307,7 @@ export default function PublicHomePage() {
             src={heroTown}
             alt="Injibara town in the Amhara Region of Ethiopia"
             fetchPriority="high"
+            decoding="async"
           />
         </div>
 
@@ -308,32 +318,22 @@ export default function PublicHomePage() {
             heroVisible ? "hero-started" : ""
           }`}
         >
-          {/* ORGANIZATION NAME */}
-
           <div className="home-pro-eyebrow home-pro-centered-eyebrow hero-step hero-step-1">
             <Sparkles size={17} />
             <span>INJIBARA CITY ADMINISTRATION</span>
           </div>
 
-          {/* WELCOME */}
-
           <p className="home-pro-welcome home-pro-centered-welcome hero-step hero-step-2">
             Welcome to
           </p>
-
-          {/* MAIN TITLE */}
 
           <h1 className="home-pro-centered-title hero-step hero-step-3">
             Injibara <span>Smart City</span>
           </h1>
 
-          {/* SLOGAN */}
-
           <h2 className="home-pro-centered-slogan hero-step hero-step-4">
             Building a smarter and more connected city.
           </h2>
-
-          {/* DESCRIPTION */}
 
           <p className="home-pro-description home-pro-centered-description hero-step hero-step-5">
             A digital platform designed to bring municipal services, city
@@ -341,8 +341,6 @@ export default function PublicHomePage() {
             can support better coordination, stronger infrastructure, and
             sustainable urban development in Injibara.
           </p>
-
-          {/* BUTTONS */}
 
           <div className="home-pro-actions home-pro-centered-actions hero-step hero-step-6">
             <a className="home-pro-primary" href="#services">
@@ -356,8 +354,6 @@ export default function PublicHomePage() {
             </Link>
           </div>
 
-          {/* TRUST INDICATORS */}
-
           <div className="home-pro-trust home-pro-centered-trust hero-step hero-step-7">
             <span>
               <ShieldCheck size={18} />
@@ -369,8 +365,6 @@ export default function PublicHomePage() {
               Connected service areas
             </span>
           </div>
-
-          {/* SCROLL INDICATOR */}
 
           <a
             href="#home-introduction"
@@ -540,7 +534,7 @@ export default function PublicHomePage() {
                 key={key}
               >
                 <div className="home-pro-service-image">
-                  <img src={image} alt={name} loading="lazy" />
+                  <img src={image} alt={name} loading="lazy" decoding="async" />
 
                   <span className="home-pro-service-number">{number}</span>
 
@@ -682,6 +676,7 @@ export default function PublicHomePage() {
             src={heroTown}
             alt="Injibara town and its community"
             loading="lazy"
+            decoding="async"
           />
 
           <div className="home-pro-community-overlay">
@@ -787,9 +782,10 @@ export default function PublicHomePage() {
             type="button"
             className="home-pro-gps-button"
             onClick={handleGetLocation}
+            disabled={gpsLoading}
           >
             <MapPin size={18} />
-            Get My GPS Location
+            {gpsLoading ? "Finding your location..." : "Get My GPS Location"}
           </button>
 
           <p className="home-pro-gps-message" aria-live="polite">
@@ -811,7 +807,7 @@ export default function PublicHomePage() {
               <a
                 href={`https://www.google.com/maps?q=${gpsLocation.latitude},${gpsLocation.longitude}`}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
               >
                 Open location in Google Maps
                 <ArrowUpRight size={16} />
