@@ -1,8 +1,1 @@
-{
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/"
-    }
-  ]
-}
+{"rewrites":[{"source":"/api/(.*)","destination":"https://injibara-smart-city-api.onrender.com/api/$1"},{"source":"/media/(.*)","destination":"https://injibara-smart-city-api.onrender.com/media/$1"},{"source":"/(.*)","destination":"/"}]}
