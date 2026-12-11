@@ -15,6 +15,7 @@ import SettingsPage from "./pages/SettingsPage.jsx";
 import ModulePage from "./pages/ModulePage.jsx";
 import UsersPage from "./pages/UsersPage.jsx";
 import ContactMessagesPage from "./pages/ContactMessagesPage.jsx";
+import ComplaintsPage from "./pages/ComplaintsPage.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
 import { AppearanceProvider } from "./settings/AppearanceProvider.jsx";
 import "./styles/system.css";
@@ -120,6 +121,14 @@ function ApplicationRoutes() {
         <Route
           path="contact-messages"
           element={<ContactMessagesRoute />}
+        />
+
+        <Route
+
+          path="services/complaints"
+
+          element={<DashboardRoute><ComplaintsPage /></DashboardRoute>}
+
         />
 
         <Route

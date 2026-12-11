@@ -1,0 +1,20 @@
+.complaints-page{max-width:1400px;margin:auto;padding:26px;color:var(--text-primary,#17243a)}
+.complaints-head,.complaints-tools,.item-top{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.complaints-head{margin-bottom:22px}.complaints-head small,.complaint-item small{color:#286bd6;font-weight:800;letter-spacing:1px}
+.complaints-head h1{margin:6px 0}.complaints-head p,.empty{color:var(--text-secondary,#718096)}
+.complaints-panel{background:var(--surface,#fff);border:1px solid var(--border-color,#e5eaf1);border-radius:14px;padding:20px;margin-bottom:20px}
+.complaints-panel h2{display:flex;align-items:center;gap:9px;font-size:18px;margin:0 0 18px}
+.complaints-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.complaints-form label{display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:650}
+.complaints-form input,.complaints-form select,.complaints-form textarea,.complaints-tools input,.complaints-tools select,.staff-controls input,.staff-controls select{width:100%;min-width:0;padding:10px 12px;border:1px solid var(--border-color,#dce3ed);border-radius:8px;background:var(--input-bg,#fff);color:inherit;font:inherit}
+.wide{grid-column:1/-1}.primary,.complaints-head button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:8px;padding:10px 15px;background:#286bd6;color:#fff;font-weight:700;cursor:pointer}
+.complaints-head button{background:var(--surface,#fff);color:inherit;border:1px solid var(--border-color,#dce3ed)}
+.complaints-message{padding:12px 14px;border-radius:8px;margin-bottom:15px}.error{background:#fff0f0;color:#b42318}.success{background:#eaf8ef;color:#18743b}
+.complaints-tools>div{display:flex;gap:8px;min-width:280px}.complaints-list{display:grid;gap:13px}.complaint-item{border:1px solid var(--border-color,#e5eaf1);border-radius:10px;padding:16px}
+.item-top h3{margin:5px 0}.status{white-space:nowrap;padding:6px 10px;border-radius:20px;background:#edf2f8;font-size:11px;font-weight:800}
+.status-resolved{background:#e6f6eb;color:#18743b}.status-rejected{background:#fff0f0;color:#b42318}.status-in_progress{background:#eaf1ff;color:#2057b4}.status-in_review{background:#fff5df;color:#946200}
+.complaint-item>p{line-height:1.6;color:var(--text-secondary,#596579)}.item-meta{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:12px;color:var(--text-secondary,#718096)}
+.staff-note{margin-top:12px;padding:10px;background:var(--surface-muted,#f4f7fb);border-radius:8px;font-size:13px}
+.staff-controls{display:grid;grid-template-columns:160px 1fr auto;gap:9px;margin-top:14px}
+.empty{text-align:center;padding:20px}
+@media(max-width:760px){.complaints-page{padding:15px}.complaints-head,.complaints-tools{align-items:stretch;flex-direction:column}.complaints-form{grid-template-columns:1fr}.wide{grid-column:auto}.complaints-tools>div{min-width:0;flex-direction:column}.staff-controls{grid-template-columns:1fr}}

@@ -10,6 +10,7 @@ const healthRoutes = require("../presentation/routes/health.routes");
 const authRoutes = require("../presentation/routes/auth.routes");
 const userRoutes = require("../presentation/routes/user.routes");
 const contactRoutes = require("../presentation/routes/contact.routes");
+const complaintRoutes = require("../presentation/routes/complaint.routes");
 const errorMiddleware = require("../shared/middleware/error.middleware");
 const requestContextMiddleware = require("../shared/middleware/request-context.middleware");
 const logger = require("../shared/utils/logger");
@@ -101,6 +102,7 @@ app.use("/api/health", healthRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/contact", contactRoutes);
+app.use("/api/complaints", complaintRoutes);
 
 // Handle unknown routes
 app.use((req, res) => {

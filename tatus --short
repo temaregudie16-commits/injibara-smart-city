@@ -1,0 +1,9 @@
+warning: in the working copy of 'client/src/pages/ContactMessagesPage.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'client/src/pages/PublicHomePage.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'client/src/settings/AppearanceProvider.jsx', LF will be replaced by CRLF the next time Git touches it
+M	client/src/pages/ContactMessagesPage.jsx
+D	client/src/pages/ContactMessagesPage.jsx.backup
+M	client/src/pages/PublicHomePage.jsx
+D	client/src/pages/contact-messages-page.css
+M	client/src/settings/AppearanceProvider.jsx
+M	client/src/styles/pages.css

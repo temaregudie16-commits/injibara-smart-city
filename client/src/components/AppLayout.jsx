@@ -8,18 +8,18 @@ import {
 import { useAuth } from "../auth/useAuth.js";
 
 const serviceLinks = [
-  { key: "traffic", label: "Traffic management", permission: "traffic:read", icon: CarFront },
-  { key: "waste", label: "Waste management", permission: "waste:read", icon: Building2 },
-  { key: "streetlights", label: "Street lighting", permission: "streetlights:read", icon: Lightbulb },
-  { key: "water", label: "Water supply", permission: "water:read", icon: Droplets },
+  { key: "traffic", label: "Traffic", permission: "traffic:read", icon: CarFront },
+  { key: "waste", label: "Waste", permission: "waste:read", icon: Building2 },
+  { key: "streetlights", label: "Streetlights", permission: "streetlights:read", icon: Lightbulb },
+  { key: "water", label: "Water", permission: "water:read", icon: Droplets },
   { key: "electricity", label: "Electricity", permission: "electricity:read", icon: Zap },
   { key: "environment", label: "Environment", permission: "environment:read", icon: Leaf },
 ];
 
 const operationLinks = [
-  { key: "complaints", label: "Citizen complaints", permission: "complaints:read", icon: MessageSquareText },
-  { key: "reports", label: "Reports & analytics", permission: "reports:read", icon: Activity },
-  { key: "devices", label: "IoT devices", permission: "devices:read", icon: ShieldCheck },
+  { key: "complaints", label: "Complaints", permission: "complaints:read", icon: MessageSquareText },
+  { key: "reports", label: "Reports", permission: "reports:read", icon: Activity },
+  { key: "devices", label: "IoT Devices", permission: "devices:read", icon: ShieldCheck },
 ];
 
 export default function AppLayout() {
@@ -71,7 +71,7 @@ export default function AppLayout() {
           </button>
         </div>
 
-        <div className="workspace-label">CITY WORKSPACE</div>
+        <div className="workspace-label">CITY ADMINISTRATION</div>
 
         <nav className="main-navigation" aria-label="Main navigation">
           <NavLink
@@ -86,7 +86,7 @@ export default function AppLayout() {
           {visibleServices.length > 0 && (
             <>
               <div className={`nav-section-label ${isActiveService ? "nav-section-current" : ""}`}>
-                CITY SERVICES
+                MUNICIPAL SERVICES
               </div>
               {visibleServices.map(({ key, label, icon: Icon }) => (
                 <NavLink
@@ -105,7 +105,7 @@ export default function AppLayout() {
 
           {visibleOperations.length > 0 && (
             <>
-              <div className="nav-section-label">OPERATIONS</div>
+              <div className="nav-section-label">SERVICE OPERATIONS</div>
               {visibleOperations.map(({ key, label, icon: Icon }) => (
                 <NavLink
                   key={key}
@@ -127,7 +127,7 @@ export default function AppLayout() {
               onClick={closeMobile}
             >
               <Bell size={18} />
-              <span>Notifications</span>
+              <span>Alerts</span>
             </NavLink>
           )}
 
@@ -138,7 +138,7 @@ export default function AppLayout() {
               onClick={closeMobile}
             >
               <Mail size={18} />
-              <span>Contact Messages</span>
+              <span>Messages</span>
             </NavLink>
           )}
 
@@ -149,7 +149,7 @@ export default function AppLayout() {
               onClick={closeMobile}
             >
               <UsersRound size={18} />
-              <span>User management</span>
+              <span>Users</span>
             </NavLink>
           )}
 
@@ -160,11 +160,11 @@ export default function AppLayout() {
               onClick={closeMobile}
             >
               <Settings2 size={18} />
-              <span>System settings</span>
+              <span>System</span>
             </NavLink>
           )}
 
-          <div className="nav-section-label">INJIBARA</div>
+          <div className="nav-section-label">ACCOUNT & PREFERENCES</div>
           <NavLink
             to="/settings"
             className={({ isActive }) => `nav-link ${isActive ? "nav-link-active" : ""}`}
@@ -179,7 +179,7 @@ export default function AppLayout() {
           <span className="footnote-icon"><Building2 size={16} /></span>
           <span>
             <strong>Injibara City Administration</strong>
-            <small>Amhara Region · Ethiopia</small>
+            <small>Amhara Region Â· Ethiopia</small>
           </span>
         </div>
       </aside>
@@ -210,7 +210,7 @@ export default function AppLayout() {
               <Link
                 to="/services/notifications"
                 className="header-icon-button"
-                aria-label="Notifications"
+                aria-label="Alerts"
               >
                 <Bell size={18} />
               </Link>
@@ -245,7 +245,7 @@ export default function AppLayout() {
                   <div className="profile-popover">
                     <div className="popover-email">{user.email}</div>
                     <Link to="/profile" onClick={() => setMenuOpen(false)}>
-                      <UsersRound size={16} /> My profile
+                      <UsersRound size={16} /> My Account
                     </Link>
                     <button onClick={handleSignOut}>
                       <LogOut size={16} /> Sign out
@@ -265,9 +265,10 @@ export default function AppLayout() {
 
         <footer className="system-footer">
           <span>Injibara Smart City Management Information System</span>
-          <span>Service operations workspace</span>
+          <span>Municipal Digital Services Platform</span>
         </footer>
       </section>
     </div>
   );
 }
+
