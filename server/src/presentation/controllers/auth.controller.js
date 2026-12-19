@@ -1,10 +1,10 @@
 const { createAuthService, publicUser } = require("../../application/services/auth.service");
 const { createProfileImageService } = require("../../application/services/profile-image.service");
-const { localProfileImageStorage } = require("../../infrastructure/storage/local-profile-image.storage");
+const { cloudinaryProfileImageStorage } = require("../../infrastructure/storage/cloudinary-profile-image.storage");
 const { userRepository } = require("../../infrastructure/repositories/postgres-user.repository");
 
 const authService = createAuthService(userRepository);
-const profileImageService = createProfileImageService(userRepository, localProfileImageStorage);
+const profileImageService = createProfileImageService(userRepository, cloudinaryProfileImageStorage);
 
 const authController = {
   async login(req, res) {
