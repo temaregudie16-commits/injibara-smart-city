@@ -30,8 +30,9 @@ export default function AppLayout() {
   const navigate = useNavigate();
 
   const permissions = Array.isArray(user?.permissions) ? user.permissions : [];
-  const canAccess = (permission) =>
-    permissions.includes("*") || permissions.includes(permission);
+  // Sidebar visibility is shared by all authenticated roles.
+  // Backend authorization remains responsible for protecting data and actions.
+  const canAccess = () => true;
 
   const visibleServices = serviceLinks.filter((item) => canAccess(item.permission));
   const visibleOperations = operationLinks.filter((item) => canAccess(item.permission));
@@ -179,7 +180,7 @@ export default function AppLayout() {
           <span className="footnote-icon"><Building2 size={16} /></span>
           <span>
             <strong>Injibara City Administration</strong>
-            <small>Amhara Region Â· Ethiopia</small>
+            <small>Amhara Region - Ethiopia</small>
           </span>
         </div>
       </aside>
